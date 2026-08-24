@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Evidence</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">🎙️ Voice Cyber Complaints</div>
+    </header>
+
+    <main class="wrap">
+      <div id="errorBanner" class="error-banner hidden"></div>
+      <section class="card">
+        <div class="prompt" id="evidencePrompt">Do you have screenshots or receipts?</div>
+        <div class="row">
+          <button id="speakEvidenceBtn">🔊 Hear question</button>
+        </div>
+        <p id="speakingStatus" class="status-line muted" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="stack">
+          <button id="cameraBtn" class="primary">📷 Take a photo</button>
+          <button id="uploadBtn">📎 Upload image or PDF</button>
+          <input id="cameraInput" class="hidden" type="file" accept="image/*" capture="environment" />
+          <input id="uploadInput" class="hidden" type="file" accept="image/*,application/pdf" multiple />
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Your evidence</h2>
+        <div id="evidenceList"></div>
+        <p id="emptyEvidence" class="muted">No evidence added yet.</p>
+      </section>
+
+      <div class="stack">
+        <button id="continueBtn" class="primary">Continue to review</button>
+        <button id="startOverBtn" class="link-button">Start over</button>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      Prototype for hackathon demo — all data is mock and synthetic.
+    </footer>
+
+    <script type="module" src="./js/evidence.js"></script>
+  </body>
+</html>

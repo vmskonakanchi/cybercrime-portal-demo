@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Voice-first cybercrime complaint prototype for Build What Moves India" />
+    <title>Report Cyber Fraud by Voice</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">🎙️ Voice Cyber Complaints</div>
+    </header>
+
+    <main class="wrap">
+      <section id="welcome" class="card">
+        <p class="section-label">Voice-first complaint</p>
+        <h1>Report cyber fraud in your own words.</h1>
+        <p class="lede">Pick a language. We will ask one simple question at a time.</p>
+        <div id="landingError" class="error-banner hidden"></div>
+        <div class="stack">
+          <p class="section-label">Choose your language</p>
+          <div id="languageGrid" class="grid"></div>
+        </div>
+      </section>
+
+      <section id="interview" class="card hidden">
+        <div id="errorBanner" class="error-banner hidden"></div>
+        <div id="progress" class="progress"></div>
+        <div class="prompt" id="promptText"></div>
+        <div class="row">
+          <button id="startOverBtn" class="link-button">Start over</button>
+        </div>
+        <div class="record-wrap">
+          <button id="recordBtn" class="record">🎙️ Tap to record</button>
+        </div>
+        <div id="recordingStatus" class="status-line muted" aria-live="polite"></div>
+        <div id="transcriptCard" class="transcript hidden" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      Prototype for hackathon demo — all data is mock and synthetic.
+    </footer>
+
+    <script type="module" src="./js/interview.js"></script>
+  </body>
+</html>

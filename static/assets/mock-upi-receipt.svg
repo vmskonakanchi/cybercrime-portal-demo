@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <rect width="720" height="960" fill="#ffffff"/>
+  <rect x="0" y="0" width="720" height="120" fill="#7c3aed"/>
+  <text x="40" y="74" font-family="sans-serif" font-size="36" font-weight="bold" fill="#ffffff">UPI Payment Receipt</text>
+  <text x="40" y="170" font-family="sans-serif" font-size="24" fill="#374151">Transaction ID: UPI123456789</text>
+  <text x="40" y="230" font-family="sans-serif" font-size="24" fill="#374151">Date: 18 Jul 2026, 11:42 AM</text>
+  <text x="40" y="290" font-family="sans-serif" font-size="24" fill="#374151">From: Rahul Sharma (****3210)</text>
+  <text x="40" y="350" font-family="sans-serif" font-size="24" fill="#374151">To: Sanju Pet Care (sanju.vet@okaxis)</text>
+  <rect x="40" y="400" width="640" height="4" fill="#e5e7eb"/>
+  <text x="40" y="480" font-family="sans-serif" font-size="24" fill="#374151">Amount:</text>
+  <text x="640" y="480" font-family="sans-serif" font-size="36" font-weight="bold" fill="#dc2626" text-anchor="end">Rs 2,500.00</text>
+  <text x="40" y="560" font-family="sans-serif" font-size="24" fill="#374151">Status: SUCCESS</text>
+  <rect x="40" y="640" width="640" height="120" rx="16" fill="#f3f4f6"/>
+  <text x="70" y="690" font-family="sans-serif" font-size="22" fill="#6b7280">Note: Payment for dog vaccine — item not delivered</text>
+  <text x="70" y="730" font-family="sans-serif" font-size="22" fill="#6b7280">Seller: Sanjay Verma, @sanju.petcare (Instagram)</text>
+  <text x="40" y="880" font-family="sans-serif" font-size="18" fill="#9ca3af">Demo receipt - synthetic data for hackathon prototype only</text>
+</svg>

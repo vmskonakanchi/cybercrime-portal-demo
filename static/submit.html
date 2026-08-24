@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verify and Submit</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">🎙️ Voice Cyber Complaints</div>
+    </header>
+
+    <main class="wrap">
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <section id="verifyCard" class="card">
+        <h1>Verify your mobile number</h1>
+        <p class="muted">Demo OTP for this prototype:</p>
+        <div id="otpDisplay" class="otp-display">0000</div>
+        <label for="otpInput">Enter OTP</label>
+        <input id="otpInput" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="0000" />
+        <div class="stack">
+          <button id="verifyBtn" class="primary">Submit complaint</button>
+        </div>
+      </section>
+
+      <section id="resultCard" class="card result hidden">
+        <h1>Complaint submitted</h1>
+        <p>Your mock acknowledgement number is</p>
+        <div id="ackId" class="ack"></div>
+        <div class="stack">
+          <button id="downloadBtn" class="primary">⬇️ Download complaint (PDF)</button>
+          <button id="downloadTextBtn" class="link-button">⬇️ Download text</button>
+          <button id="startOverBtn" class="link-button">Start over</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      Prototype for hackathon demo — all data is mock and synthetic. No SMS is sent.
+    </footer>
+
+    <script type="module" src="./js/submit.js"></script>
+  </body>
+</html>

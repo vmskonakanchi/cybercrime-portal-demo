@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Complaint</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">🎙️ Voice Cyber Complaints</div>
+    </header>
+
+    <main class="wrap">
+      <div id="errorBanner" class="error-banner hidden"></div>
+      <section class="card">
+        <h1>Review your complaint</h1>
+        <p class="muted">Correct anything that is wrong. The official draft will be in English.</p>
+        <form id="reviewForm">
+          <div id="fieldsRoot"></div>
+          <button id="saveBtn" class="primary" type="submit">Continue to verification</button>
+        </form>
+      </section>
+
+      <button id="startOverBtn" class="link-button">Start over</button>
+    </main>
+
+    <footer class="wrap">
+      Prototype for hackathon demo — all data is mock and synthetic.
+    </footer>
+
+    <script type="module" src="./js/review.js"></script>
+  </body>
+</html>
