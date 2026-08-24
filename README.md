@@ -1,5 +1,13 @@
 # Voice-First Cybercrime Complaint Portal
 
+## Summary
+
+`Filing a cybercrime complaint in India is often harder than the fraud itself. Today's government portal is a long, English-first, multi-field form that must be filled manually under stress, and it can fail at the final submit. This project rebuilds that journey around voice.`
+
+A victim chooses one of 10 Indian languages (or English) and simply speaks. A guided interview asks one question at a time — what happened, when, how much and how the money moved, suspect details, and contact details — and automatically skips questions whose answers were already captured. Sarvam speech-to-text transcribes each answer, OpenAI turns it into structured complaint fields, and Sarvam Document AI reads uploaded receipts to fill in amounts, UPI IDs, and transaction references. The user reviews an editable draft, downloads a formal English complaint letter as a PDF, and finishes with a mock OTP and acknowledgement number.
+
+The result is faster, calmer, and mobile-first: no typing, no English literacy required, no missed fields, and evidence captured automatically. It runs as a stateless Cloudflare Worker with browser-local storage, so it is cheap, private, and easy to deploy at scale.
+
 Prototype for the **Build What Moves India** hackathon. It lets a victim of online financial fraud file a complaint **entirely by voice, in their own language** — no long government-style form to struggle through.
 
 > ⚠️ Hackathon prototype. All data is mock. No real OTP/SMS is sent, nothing is submitted to `cybercrime.gov.in`, and voice audio is only used for transcription and never stored.
