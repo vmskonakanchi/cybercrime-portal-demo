@@ -435,3 +435,36 @@ textarea {
     transform: rotate(360deg);
   }
 }
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(38, 33, 29, 0.35);
+}
+
+.loading-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem 2.25rem;
+  text-align: center;
+}
+
+.loading-message {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.spinner--large {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
+  display: block;
+  margin: 0 auto;
+  vertical-align: middle;
+}

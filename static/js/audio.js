@@ -11,10 +11,15 @@ export async function recordOnce() {
   };
 
   const stopped = new Promise((resolve) => {
-    recorder.onstop = () => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
       stream.getTracks().forEach((track) => track.stop());
       resolve(new Blob(chunks, { type: mimeType || 'audio/webm' }));
     };
+    recorder.onstop = finish;
+    recorder.onerror = finish;
   });
 
   recorder.start();

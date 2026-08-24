@@ -38,6 +38,7 @@ let currentSession = null;
 let currentPrompt = null;
 let recorder = null;
 let recording = false;
+let starting = false;
 let activeSpeech = null;
 let languageButtons = [];
 
@@ -59,7 +60,7 @@ function setRecordReady(ready) {
   els.recordBtn.disabled = !ready;
   els.recordBtn.classList.remove('recording');
   els.recordBtn.textContent = ready ? '🎙️ Tap to record' : '🔊 Speaking...';
-  if (ready) setStatus('Tap to record');
+  if (ready) setStatus('');
 }
 
 function displayPrompt(prompt) {
@@ -151,7 +152,7 @@ async function startInterview(session) {
 async function handleRecord() {
   hideError(els.errorBanner);
 
-  if (els.recordBtn.disabled) return;
+  if (els.recordBtn.disabled || starting) return;
 
   if (recording) {
     recording = false;
@@ -166,16 +167,26 @@ async function handleRecord() {
     return;
   }
 
+  starting = true;
+  els.recordBtn.disabled = true;
+  els.recordBtn.textContent = '⏳ Starting...';
+  setStatus('Starting microphone...');
+
   try {
     recorder = await recordOnce();
-    recording = true;
-    els.recordBtn.classList.add('recording');
-    els.recordBtn.textContent = '🔴 Tap to stop';
-    setStatus('Recording...');
   } catch (error) {
     showError(els.errorBanner, error.message || 'Microphone is unavailable.');
     setRecordReady(true);
+    starting = false;
+    return;
   }
+
+  starting = false;
+  recording = true;
+  els.recordBtn.disabled = false;
+  els.recordBtn.classList.add('recording');
+  els.recordBtn.textContent = '🔴 Tap to stop';
+  setStatus('Recording...');
 }
 
 async function sendAnswer(blob) {

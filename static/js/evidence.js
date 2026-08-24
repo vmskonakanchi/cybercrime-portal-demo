@@ -29,6 +29,8 @@ const els = {
   uploadInput: document.getElementById('uploadInput'),
   evidenceList: document.getElementById('evidenceList'),
   emptyEvidence: document.getElementById('emptyEvidence'),
+  loadingOverlay: document.getElementById('loadingOverlay'),
+  loadingMessage: document.getElementById('loadingMessage'),
   continueBtn: document.getElementById('continueBtn'),
   startOverBtn: document.getElementById('startOverBtn'),
 };
@@ -39,6 +41,20 @@ let activeCaption = null;
 const EXTRACTABLE_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf']);
 const readingStates = {};
 let speaking = false;
+let activeRequests = 0;
+
+function showLoading(message) {
+  activeRequests += 1;
+  els.loadingMessage.textContent = message;
+  els.loadingOverlay.classList.remove('hidden');
+}
+
+function hideLoading() {
+  activeRequests = Math.max(0, activeRequests - 1);
+  if (activeRequests === 0) {
+    els.loadingOverlay.classList.add('hidden');
+  }
+}
 
 async function loadSession() {
   const id = getSessionId();
@@ -144,6 +160,7 @@ async function autoReadEvidence(record) {
 
   readingStates[record.id] = { state: 'reading', text: 'Reading receipt…' };
   await renderEvidence();
+  showLoading('Reading receipt…');
 
   try {
     const { jobId } = await api.extractEvidenceSubmit(record.blob, session.languageCode);
@@ -169,6 +186,8 @@ async function autoReadEvidence(record) {
       state: 'error',
       text: error.message || 'Could not read the receipt.',
     };
+  } finally {
+    hideLoading();
   }
 
   await renderEvidence();
@@ -191,6 +210,7 @@ async function speakPrompt() {
 }
 
 async function processCaption(evidenceId, blob) {
+  showLoading('Processing description…');
   try {
     const { transcript } = await api.transcribe(blob, session.languageCode);
     const { caption } = await api.caption({
@@ -201,6 +221,8 @@ async function processCaption(evidenceId, blob) {
     await renderEvidence();
   } catch (error) {
     showError(els.errorBanner, error.message || 'Could not caption the evidence.');
+  } finally {
+    hideLoading();
   }
 }
 
