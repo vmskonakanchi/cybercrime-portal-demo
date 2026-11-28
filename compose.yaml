@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-deepseek/deepseek-v4.1-flash-1017}
+      OPENROUTER_VISION_MODEL: ${OPENROUTER_VISION_MODEL:-deepseek/deepseek-v4.1-flash-1017}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-shubh}
+      MAX_AUDIO_BYTES: ${MAX_AUDIO_BYTES:-5242880}
+    volumes:
+      - complaints_data:/data
+    restart: unless-stopped
+
+volumes:
+  complaints_data:

@@ -32,14 +32,14 @@ export const EVIDENCE_EXTRACT_SCHEMA = {
   },
 };
 
-function clean(value) {
+function clean(value: unknown): string | undefined {
   if (value === undefined || value === null || value === '') return undefined;
-  return value;
+  return String(value);
 }
 
-export function mapExtractResultToPatch(result = {}) {
+export function mapExtractResultToPatch(result: Record<string, unknown> = {}) {
   const amount = result.amount != null ? Number(result.amount) : NaN;
-  const transaction = {};
+  const transaction: Record<string, unknown> = {};
   if (Number.isFinite(amount) && amount > 0) transaction.amountInr = amount;
   if (clean(result.mode)) transaction.mode = clean(result.mode);
   if (clean(result.transactionId)) transaction.transactionId = clean(result.transactionId);
@@ -47,7 +47,10 @@ export function mapExtractResultToPatch(result = {}) {
   if (clean(result.toAccountOrUpi)) transaction.toAccountOrUpi = clean(result.toAccountOrUpi);
   if (clean(result.dateTime)) transaction.dateTime = clean(result.dateTime);
 
-  const patch = {
+  const patch: {
+    transactions: Record<string, unknown>[];
+    incident?: { platformOrApp: string };
+  } = {
     transactions: Object.keys(transaction).length > 0 ? [transaction] : [],
   };
 

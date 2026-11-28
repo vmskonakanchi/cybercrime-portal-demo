@@ -1,224 +1,106 @@
 # API Contract
 
-Base URL: the Worker origin. During local dev this is `http://localhost:8787`. The frontend calls the same origin by default.
+Base URL: `http://localhost:3000` (configurable via `PORT`).
 
-The Worker is stateless: it never stores sessions, drafts, evidence, or OTPs. All complaint data lives in browser IndexedDB; localStorage only holds the current session ID and app config.
-
-Error responses use the matching HTTP status and this shape:
+Error responses use the matching HTTP status and shape:
 
 ```json
 { "error": { "code": "machine_readable_code", "message": "human readable message" } }
 ```
 
-## Health
+When `SARVAM_API_KEY` or `OPENROUTER_API_KEY` is missing, dependent endpoints return `503` with `"<KEY_NAME> is not set."`.
+
+## Health & Config
 
 ### `GET /api/health`
 
 ```json
-{ "ok": true }
+{ "ok": true, "sarvamConfigured": false, "openrouterConfigured": false }
 ```
 
-## Prompt
+### `GET /api/i18n?lang=te-IN`
+Returns localized UI strings (`{ "lang": "te-IN", "strings": { ... } }`) for live client-side UI updates after language auto-detection.
 
-### `GET /api/prompt?step=story&languageCode=hi-IN`
-
-Returns the guided interview prompt for a step and language.
-
-```json
-{
-  "step": "story",
-  "languageCode": "hi-IN",
-  "prompt": {
-    "text": "कृपया बताइए, क्या हुआ?",
-    "languageCode": "hi-IN"
-  }
-}
-```
-
-## Voice transcription
+## Voice Transcription & TTS (Sarvam AI)
 
 ### `POST /api/transcribe`
-
-Multipart form field:
-
-- `audio` — WebM/Opus recording from `MediaRecorder`
-- `languageCode` — optional BCP-47 language code; defaults to `unknown`
-
-The Worker calls Sarvam STT. Audio is never persisted by the Worker.
+Multipart form: `audio` (WebM/MP4/WAV), optional `languageCode`.
 
 ```json
-{
-  "transcript": "recognized text",
-  "languageCode": "en-IN"
-}
+{ "transcript": "recognized text", "languageCode": "te-IN" }
 ```
-
-## Text-to-speech
 
 ### `POST /api/say`
-
-Request (JSON):
+JSON: `{ "text": "...", "languageCode": "te-IN" }`
 
 ```json
-{ "text": "Please tell me what happened.", "languageCode": "en-IN" }
+{ "audioBase64": "...", "mimeType": "audio/wav" }
+```
+
+## Free-Form Intake & Dynamic Clarification
+
+### `POST /api/intake`
+JSON:
+```json
+{
+  "transcript": "నేను జూలై 18న వాట్సాప్‌లో ₹2,500 UPI ద్వారా పంపి మోసపోయాను",
+  "draft": {},
+  "languageCode": "auto",
+  "turnCount": 0,
+  "fieldHint": "optional field path + label for single-field voice updates"
+}
 ```
 
 Response:
-
-```json
-{
-  "audioBase64": "...",
-  "mimeType": "audio/wav"
-}
-```
-
-When no Sarvam key is configured, the endpoint returns `501` and the frontend falls back to the browser's built-in speech synthesis.
-
-## Extraction
-
-### `POST /api/extract`
-
-Request (JSON):
-
-```json
-{
-  "transcript": "I paid 2500 rupees on WhatsApp for dog vaccines.",
-  "draft": {},
-  "step": "story",
-  "languageCode": "en-IN"
-}
-```
-
-The Worker calls OpenAI and returns the merged draft and the next interview step.
-
 ```json
 {
   "draft": {},
-  "nextStep": "date",
-  "prompt": {
-    "text": "When did this happen? Tell me the date and time.",
-    "languageCode": "en-IN"
-  }
+  "confirmationSummary": "మీరు జూలై 18న WhatsApp ద్వారా ₹2,500 నష్టపోయారని అర్థమైంది.",
+  "status": "ready",
+  "clarificationQuestion": null,
+  "languageCode": "te-IN"
 }
 ```
 
-When a step's details are already present in the draft, it is skipped and `nextStep` points to the next unfilled step. When all remaining fields are filled, `nextStep` is `"evidence"` and `prompt` is `null`.
+`status` is `"clarify"` (with 1 short `clarificationQuestion` in the user's language) when required complaint fields are still missing and `turnCount < 5` (unless `fieldHint` is set). Passing `languageCode: "auto"` detects the language automatically.
 
-## Evidence captions
+## Evidence Captions & Receipt OCR
 
 ### `POST /api/caption`
-
-Request (JSON):
-
-```json
-{ "transcript": "UPI receipt showing payment", "languageCode": "en-IN" }
-```
-
-Response:
-
-```json
-{ "caption": "Screenshot or receipt: UPI receipt showing payment" }
-```
-
-## Evidence extraction (Document AI)
-
-Receipts and screenshots are read with Sarvam Document AI. The Worker proxies the asynchronous job lifecycle so the browser never holds a long-lived request.
+JSON: `{ "transcript": "...", "languageCode": "te-IN" }` → `{ "caption": "..." }`
 
 ### `POST /api/evidence/extract`
+Multipart form: `file` (JPEG, PNG, or PDF up to 10 MB), optional `languageCode`.
 
-Multipart form fields:
-
-- `file` — a JPEG, PNG, or PDF receipt (up to 10 MB)
-- `languageCode` — optional BCP-47 language code
-
-Starts a Sarvam extraction job and returns its id.
-
-```json
-{ "jobId": "..." }
-```
-
-### `GET /api/evidence/extract/:jobId`
-
-Polls the job. Returns `pending` while running, `done` with a ready-to-merge draft `patch`, or `error` with a `message`.
+Uses OpenRouter Vision (`OPENROUTER_VISION_MODEL`) to extract receipt transaction fields in one synchronous call:
 
 ```json
 {
   "status": "done",
   "patch": {
-    "transactions": [{ "amountInr": 2500, "mode": "upi", "transactionId": "UTR...", "fromAccountLast4": "1234", "toAccountOrUpi": "seller@upi", "dateTime": "18 July 2026" }],
+    "transactions": [{ "amountInr": 2500, "mode": "UPI", "transactionId": "UTR123", "toAccountOrUpi": "seller@upi" }],
     "incident": { "platformOrApp": "WhatsApp" }
   }
 }
 ```
 
-## English PDF export
+## English PDF Translation
 
 ### `POST /api/export/english`
+JSON: `{ "draft": { ... } }` → `{ "draft": { ... } }` with natural-language fields translated to plain ASCII English while preserving identifiers.
 
-Request (JSON):
+## Complaint Submission & Tracking
 
-```json
-{ "draft": { "complainant": { "fullName": "राहुल शर्मा", "mobile": "9876543210" }, "incident": { "narrative": "क्या हुआ" } } }
-```
+### `POST /api/complaints`
+JSON: `{ "draft": { ... }, "languageCode": "te-IN", "evidence": [{ "fileName": "receipt.png", "mimeType": "image/png", "caption": "..." }] }`
 
-Returns the same `ComplaintDraft` shape with free-text fields translated to English and identifiers (names, phone, UPI IDs, amounts, transaction IDs) preserved.
+Returns `201`: `{ "complaint": { "acknowledgementId": "CMP-XXXXXX", "status": "submitted", "timeline": [...] } }`.
 
-```json
-{ "draft": { "complainant": { "fullName": "Rahul Sharma", "mobile": "9876543210" }, "incident": { "narrative": "What happened" } } }
-```
+### `GET /api/complaints`
+Returns `{ "complaints": [...] }` sorted newest first.
 
-The browser uses this English copy to generate the downloadable PDF so non-Latin text does not render as `?`.
+### `GET /api/complaints/:id`
+Returns `{ "complaint": { ... } }` or `404`.
 
-## ComplaintDraft shape
-
-`/api/extract` accepts and returns this shape. Unknown fields remain unchanged.
-
-```json
-{
-  "complainant": {
-    "fullName": "",
-    "mobile": ""
-  },
-  "incident": {
-    "category": "online_financial_fraud",
-    "subcategory": "upi",
-    "dateTime": "",
-    "platformOrApp": "",
-    "narrative": ""
-  },
-  "suspect": {
-    "name": "",
-    "phone": "",
-    "upiId": "",
-    "bankAccount": "",
-    "websiteOrProfile": ""
-  },
-  "transactions": [
-    {
-      "dateTime": "",
-      "amountInr": 0,
-      "mode": "",
-      "transactionId": "",
-      "fromAccountLast4": "",
-      "toAccountOrUpi": ""
-    }
-  ]
-}
-```
-
-## Interview steps
-
-The guided interview follows this order:
-
-1. `story` — what happened
-2. `date` — when it happened
-3. `payment` — amount, payment method, and app/website used
-4. `suspect` — fraudster details
-5. `complainant` — victim details
-6. `evidence` — browser-local evidence capture (and receipt auto-read)
-
-## OTP and submission
-
-There is no OTP API. The prototype uses a fixed demo OTP (`0000`) checked entirely in the browser, then saves the complaint to IndexedDB and generates a mock acknowledgement ID.
-
-The final complaint can be downloaded as a PDF (English, generated in the browser) or as plain text. If the draft contains non-Latin text, the app first translates it to English; if that fails, it falls back to the untranslated PDF.
+### `POST /api/complaints/:id/advance`
+Advances demo tracking status (`submitted` → `under_review` → `bank_hold_requested` → `resolved`) and appends a timestamped timeline entry.

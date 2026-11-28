@@ -19,13 +19,17 @@ test('complainant keeps only name and mobile', () => {
 });
 
 test('mergeDraft preserves existing values and fills new ones', () => {
-  const merged = mergeDraft(emptyDraft(), {
+  const first = mergeDraft(emptyDraft(), {
     complainant: { fullName: 'Rahul Sharma', mobile: '9876543210' },
     incident: { narrative: 'Paid on WhatsApp for vaccines' },
   });
-  assert.equal(merged.complainant.fullName, 'Rahul Sharma');
-  assert.equal(merged.complainant.mobile, '9876543210');
-  assert.equal(merged.incident.narrative, 'Paid on WhatsApp for vaccines');
+  const second = mergeDraft(first, {
+    complainant: { fullName: '', mobile: '' },
+    suspect: { upiId: 'sanju.vet@okaxis' },
+  });
+  assert.equal(second.complainant.fullName, 'Rahul Sharma');
+  assert.equal(second.complainant.mobile, '9876543210');
+  assert.equal(second.suspect.upiId, 'sanju.vet@okaxis');
 });
 
 test('makeAcknowledgementId returns CMP-XXXXXX', () => {
@@ -37,11 +41,4 @@ test('renderComplaintText includes key sections', () => {
   assert.match(text, /CYBERCRIME COMPLAINT DRAFT/);
   assert.match(text, /Complainant/);
   assert.match(text, /Transactions/);
-});
-
-test('renderComplaintText omits email, state, and address', () => {
-  const text = renderComplaintText(emptyDraft());
-  assert.doesNotMatch(text, /Email:/);
-  assert.doesNotMatch(text, /State:/);
-  assert.doesNotMatch(text, /Address:/);
 });

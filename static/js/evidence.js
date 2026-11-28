@@ -1,9 +1,11 @@
 import * as api from './api.js';
-import { recordOnce } from './audio.js';
+import { recordSegmented } from './audio.js';
 import {
+  getBootstrap,
   getSessionId,
   goTo,
   hideError,
+  setSessionId,
   showError,
   startOver,
 } from './shared.js';
@@ -11,12 +13,16 @@ import { speak } from './speech.js';
 import { mergeDraft } from './draft.js';
 import {
   addEvidence,
+  createSession,
   getEvidence,
   getSession,
   removeEvidence,
   saveSession,
   updateEvidenceCaption,
 } from './store.js';
+
+const { lang, strings } = getBootstrap();
+const evStrings = strings.evidence;
 
 const els = {
   errorBanner: document.getElementById('errorBanner'),
@@ -40,37 +46,56 @@ let activeCaption = null;
 
 const EXTRACTABLE_TYPES = new Set(['image/jpeg', 'image/png', 'application/pdf']);
 const readingStates = {};
+const objectUrls = [];
 let speaking = false;
 let activeRequests = 0;
+
+function setActionsDisabled(disabled) {
+  els.cameraBtn.disabled = disabled;
+  els.uploadBtn.disabled = disabled;
+  els.speakEvidenceBtn.disabled = disabled || speaking;
+  els.startOverBtn.disabled = disabled;
+  els.continueBtn.disabled =
+    disabled || Object.values(readingStates).some((state) => state.state === 'reading');
+  els.evidenceList.querySelectorAll('button').forEach((btn) => {
+    btn.disabled = disabled;
+  });
+}
 
 function showLoading(message) {
   activeRequests += 1;
   els.loadingMessage.textContent = message;
   els.loadingOverlay.classList.remove('hidden');
+  setActionsDisabled(true);
 }
 
 function hideLoading() {
   activeRequests = Math.max(0, activeRequests - 1);
   if (activeRequests === 0) {
     els.loadingOverlay.classList.add('hidden');
+    setActionsDisabled(false);
   }
 }
 
-async function loadSession() {
+function clearObjectUrls() {
+  while (objectUrls.length > 0) {
+    URL.revokeObjectURL(objectUrls.pop());
+  }
+}
+
+async function ensureSession() {
   const id = getSessionId();
-  if (!id) {
-    goTo('index.html');
-    return null;
+  if (id) {
+    const found = await getSession(id);
+    if (found) return found;
   }
-  const found = await getSession(id);
-  if (!found) {
-    goTo('index.html');
-    return null;
-  }
-  return found;
+  const created = await createSession({ languageCode: lang });
+  setSessionId(created.id);
+  return created;
 }
 
 async function renderEvidence() {
+  clearObjectUrls();
   const rows = await getEvidence(session.id);
   els.evidenceList.replaceChildren();
   els.emptyEvidence.classList.toggle('hidden', rows.length > 0);
@@ -83,7 +108,9 @@ async function renderEvidence() {
     thumb.className = 'evidence-thumb';
     if (record.mimeType.startsWith('image/')) {
       const image = document.createElement('img');
-      image.src = URL.createObjectURL(record.blob);
+      const url = URL.createObjectURL(record.blob);
+      objectUrls.push(url);
+      image.src = url;
       image.alt = record.fileName;
       thumb.appendChild(image);
     } else {
@@ -97,7 +124,7 @@ async function renderEvidence() {
     name.textContent = record.fileName;
     const caption = document.createElement('p');
     caption.className = 'muted';
-    caption.textContent = record.caption || 'No description yet.';
+    caption.textContent = record.caption || evStrings.noCaption;
     info.append(name, caption);
 
     if (readingStates[record.id]) {
@@ -123,12 +150,15 @@ async function renderEvidence() {
 
     const captionBtn = document.createElement('button');
     captionBtn.type = 'button';
-    captionBtn.textContent = '🎙️ Describe by voice';
+    captionBtn.textContent =
+      activeCaption?.evidenceId === record.id
+        ? evStrings.listeningTapStop
+        : evStrings.describeByVoice;
     captionBtn.addEventListener('click', () => toggleCaption(record.id, captionBtn));
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
-    removeBtn.textContent = 'Remove';
+    removeBtn.textContent = evStrings.remove;
     removeBtn.addEventListener('click', async () => {
       delete readingStates[record.id];
       await removeEvidence(record.id);
@@ -141,7 +171,7 @@ async function renderEvidence() {
     els.evidenceList.appendChild(card);
   }
 
-  els.continueBtn.disabled = Object.values(readingStates).some((state) => state.state === 'reading');
+  setActionsDisabled(activeRequests > 0);
 }
 
 async function handleFile(file) {
@@ -158,33 +188,27 @@ async function handleFile(file) {
 async function autoReadEvidence(record) {
   if (!EXTRACTABLE_TYPES.has(record.mimeType)) return;
 
-  readingStates[record.id] = { state: 'reading', text: 'Reading receipt…' };
+  readingStates[record.id] = { state: 'reading', text: evStrings.readingReceipt };
   await renderEvidence();
-  showLoading('Reading receipt…');
+  showLoading(evStrings.readingReceipt);
 
   try {
-    const { jobId } = await api.extractEvidenceSubmit(record.blob, session.languageCode);
-    let outcome;
-    for (let attempt = 0; attempt < 15; attempt += 1) {
-      outcome = await api.extractEvidenceStatus(jobId);
-      if (outcome.status !== 'pending') break;
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-    }
+    const outcome = await api.extractEvidence(record.blob, session.languageCode);
 
     if (outcome && outcome.status === 'done') {
       session.draft = mergeDraft(session.draft, outcome.patch);
       await saveSession(session);
-      readingStates[record.id] = { state: 'done', text: 'Receipt read and fields filled.' };
+      readingStates[record.id] = { state: 'done', text: evStrings.receiptReadDone };
     } else {
       readingStates[record.id] = {
         state: 'error',
-        text: outcome?.message || 'Could not read the receipt.',
+        text: outcome?.message || evStrings.receiptReadError,
       };
     }
   } catch (error) {
     readingStates[record.id] = {
       state: 'error',
-      text: error.message || 'Could not read the receipt.',
+      text: error.message || evStrings.receiptReadError,
     };
   } finally {
     hideLoading();
@@ -197,24 +221,28 @@ async function speakPrompt() {
   if (speaking) return;
   speaking = true;
   els.speakEvidenceBtn.disabled = true;
-  els.speakEvidenceBtn.textContent = '🔊 Speaking…';
-  els.speakingStatus.textContent = 'Speaking…';
+  els.speakEvidenceBtn.textContent = strings.speaking;
+  els.speakingStatus.textContent = strings.speaking;
   try {
     await speak(els.evidencePrompt.textContent, session.languageCode);
   } finally {
     els.speakEvidenceBtn.disabled = false;
-    els.speakEvidenceBtn.textContent = '🔊 Hear question';
+    els.speakEvidenceBtn.textContent = evStrings.hearQuestion;
     els.speakingStatus.textContent = '';
     speaking = false;
   }
 }
 
-async function processCaption(evidenceId, blob) {
-  showLoading('Processing description…');
+async function processCaption(evidenceId, blobs) {
+  showLoading(strings.processing);
   try {
-    const { transcript } = await api.transcribe(blob, session.languageCode);
+    const parts = [];
+    for (const blob of blobs) {
+      const { transcript } = await api.transcribe(blob, session.languageCode);
+      if (transcript && transcript.trim()) parts.push(transcript.trim());
+    }
     const { caption } = await api.caption({
-      transcript,
+      transcript: parts.join(' ').trim(),
       languageCode: session.languageCode,
     });
     await updateEvidenceCaption(evidenceId, caption);
@@ -232,16 +260,17 @@ async function toggleCaption(evidenceId, button) {
   if (activeCaption) {
     const active = activeCaption;
     activeCaption = null;
-    active.recorder.stop();
-    button.textContent = '🎙️ Describe by voice';
-    await processCaption(active.evidenceId, await active.stopped);
-    return;
+    active.button.textContent = evStrings.describeByVoice;
+    const blobs = await active.stop();
+    await processCaption(active.evidenceId, blobs);
+    if (active.evidenceId === evidenceId) return;
   }
 
   try {
-    const active = await recordOnce();
+    const chosenMicId = localStorage.getItem('preferredMicId') || '';
+    const active = await recordSegmented({ segmentMs: 25000, deviceId: chosenMicId });
     activeCaption = { evidenceId, ...active, button };
-    button.textContent = '🔴 Listening... tap to stop';
+    button.textContent = evStrings.listeningTapStop;
   } catch (error) {
     showError(els.errorBanner, error.message || 'Microphone is unavailable.');
   }
@@ -260,17 +289,12 @@ els.uploadInput.addEventListener('change', async () => {
   }
   els.uploadInput.value = '';
 });
-els.continueBtn.addEventListener('click', () => goTo('review.html', session.id));
-els.startOverBtn.addEventListener('click', startOver);
+els.continueBtn.addEventListener('click', () => goTo('/review', session.id, lang));
+els.startOverBtn.addEventListener('click', () => startOver(lang));
 
 async function init() {
-  session = await loadSession();
-  if (!session) return;
-
-  const promptData = await api.prompt('evidence', session.languageCode);
-  els.evidencePrompt.textContent = promptData.prompt.text;
+  session = await ensureSession();
   els.speakEvidenceBtn.addEventListener('click', speakPrompt);
-  speakPrompt();
   await renderEvidence();
 }
 

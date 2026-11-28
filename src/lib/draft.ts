@@ -1,4 +1,42 @@
-export function emptyDraft() {
+export interface TransactionItem {
+  dateTime?: string;
+  amountInr?: number | string;
+  mode?: string;
+  transactionId?: string;
+  fromAccountLast4?: string;
+  toAccountOrUpi?: string;
+}
+
+export interface ComplaintDraft {
+  complainant: {
+    fullName: string;
+    mobile: string;
+  };
+  incident: {
+    category: string;
+    subcategory: string;
+    dateTime: string;
+    platformOrApp: string;
+    narrative: string;
+  };
+  suspect: {
+    name: string;
+    phone: string;
+    upiId: string;
+    bankAccount: string;
+    websiteOrProfile: string;
+  };
+  transactions: TransactionItem[];
+}
+
+export interface DraftPatch {
+  complainant?: Partial<ComplaintDraft['complainant']>;
+  incident?: Partial<ComplaintDraft['incident']>;
+  suspect?: Partial<ComplaintDraft['suspect']>;
+  transactions?: TransactionItem[];
+}
+
+export function emptyDraft(): ComplaintDraft {
   return {
     complainant: { fullName: '', mobile: '' },
     incident: {
@@ -13,17 +51,20 @@ export function emptyDraft() {
   };
 }
 
-function setIfFilled(target, key, value) {
+function setIfFilled(target: Record<string, unknown>, key: string, value: unknown) {
   if (value !== undefined && value !== null && value !== '') {
     target[key] = value;
   }
 }
 
-function mergeObject(base, patch) {
-  const out = { ...(base || {}) };
+function mergeObject(base: Record<string, unknown>, patch: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...(base || {}) };
   for (const [key, value] of Object.entries(patch || {})) {
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      out[key] = mergeObject(out[key], value);
+      out[key] = mergeObject(
+        (out[key] as Record<string, unknown>) || {},
+        value as Record<string, unknown>
+      );
     } else {
       setIfFilled(out, key, value);
     }
@@ -31,10 +72,10 @@ function mergeObject(base, patch) {
   return out;
 }
 
-export function mergeDraft(current, next) {
+export function mergeDraft(current?: DraftPatch | null, next?: DraftPatch | null): ComplaintDraft {
   const base = current || emptyDraft();
   const patch = next || {};
-  const out = mergeObject(base, patch);
+  const out = mergeObject(base as Record<string, unknown>, patch as Record<string, unknown>) as unknown as ComplaintDraft;
 
   if (Array.isArray(patch.transactions)) {
     const txs = Array.isArray(out.transactions) ? out.transactions.slice() : [];
@@ -44,16 +85,18 @@ export function mergeDraft(current, next) {
       }
     });
     out.transactions = txs.filter((tx) => tx && Object.values(tx).some(Boolean));
+  } else if (!Array.isArray(out.transactions)) {
+    out.transactions = [];
   }
 
   return out;
 }
 
-export function normalizeDraft(raw) {
+export function normalizeDraft(raw?: DraftPatch | null): ComplaintDraft {
   return mergeDraft(emptyDraft(), raw || {});
 }
 
-export function makeAcknowledgementId() {
+export function makeAcknowledgementId(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let suffix = '';
   for (let i = 0; i < 6; i += 1) {
@@ -62,7 +105,7 @@ export function makeAcknowledgementId() {
   return `CMP-${suffix}`;
 }
 
-export function renderComplaintText(draft) {
+export function renderComplaintText(draft: DraftPatch): string {
   const d = normalizeDraft(draft);
   const c = d.complainant;
   const i = d.incident;
@@ -103,7 +146,7 @@ export function renderComplaintText(draft) {
 
   lines.push(
     '',
-    'This is a synthetic prototype draft for the Build What Moves India hackathon.',
+    'This is a synthetic prototype draft for the Wispr x Scaler hackathon.',
     'It is not filed with any government system and contains no real personal data.'
   );
 

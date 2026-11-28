@@ -1,65 +1,70 @@
 import {
+  createSession,
   getEvidence,
   getSession,
   saveSession,
 } from './store.js';
 import {
+  getBootstrap,
   getSessionId,
   goTo,
   hideError,
+  setSessionId,
   showError,
   startOver,
 } from './shared.js';
+
+const { lang, strings } = getBootstrap();
+const f = strings.fields;
 
 const els = {
   errorBanner: document.getElementById('errorBanner'),
   form: document.getElementById('reviewForm'),
   fieldsRoot: document.getElementById('fieldsRoot'),
-  saveBtn: document.getElementById('saveBtn'),
   startOverBtn: document.getElementById('startOverBtn'),
 };
 
 const GROUPS = [
   {
-    title: 'Complainant',
+    title: f.complainant,
     fields: [
-      { path: 'complainant.fullName', label: 'Full name' },
-      { path: 'complainant.mobile', label: 'Mobile number' },
+      { path: 'complainant.fullName', label: f.fullName },
+      { path: 'complainant.mobile', label: f.mobile },
     ],
   },
   {
-    title: 'Incident',
+    title: f.incident,
     fields: [
-      { path: 'incident.dateTime', label: 'Date and time' },
-      { path: 'incident.platformOrApp', label: 'Platform / app' },
+      { path: 'incident.dateTime', label: f.dateTime },
+      { path: 'incident.platformOrApp', label: f.platformOrApp },
       {
         path: 'incident.subcategory',
-        label: 'Subcategory',
+        label: f.subcategory,
         type: 'select',
         options: ['upi', 'bank', 'wallet', 'merchant', 'vishing', 'other'],
       },
-      { path: 'incident.narrative', label: 'What happened?', type: 'textarea' },
+      { path: 'incident.narrative', label: f.narrative, type: 'textarea' },
     ],
   },
   {
-    title: 'Suspect',
+    title: f.suspect,
     fields: [
-      { path: 'suspect.name', label: 'Name' },
-      { path: 'suspect.phone', label: 'Phone' },
-      { path: 'suspect.upiId', label: 'UPI ID' },
-      { path: 'suspect.bankAccount', label: 'Bank account' },
-      { path: 'suspect.websiteOrProfile', label: 'Website / profile' },
+      { path: 'suspect.name', label: f.suspectName },
+      { path: 'suspect.phone', label: f.suspectPhone },
+      { path: 'suspect.upiId', label: f.suspectUpi },
+      { path: 'suspect.bankAccount', label: f.suspectBank },
+      { path: 'suspect.websiteOrProfile', label: f.suspectWebsite },
     ],
   },
 ];
 
 const TRANSACTION_FIELDS = [
-  { path: 'dateTime', label: 'Date and time' },
-  { path: 'amountInr', label: 'Amount (Rs)', type: 'number' },
-  { path: 'mode', label: 'Mode' },
-  { path: 'transactionId', label: 'Transaction ID' },
-  { path: 'fromAccountLast4', label: 'From account (last 4)' },
-  { path: 'toAccountOrUpi', label: 'To account / UPI' },
+  { path: 'dateTime', label: f.dateTime },
+  { path: 'amountInr', label: f.amountInr, type: 'number' },
+  { path: 'mode', label: f.mode },
+  { path: 'transactionId', label: f.transactionId },
+  { path: 'fromAccountLast4', label: f.fromAccountLast4 },
+  { path: 'toAccountOrUpi', label: f.toAccountOrUpi },
 ];
 
 function getPath(object, path) {
@@ -88,7 +93,7 @@ function createField(config, value) {
     for (const option of config.options) {
       const optionEl = document.createElement('option');
       optionEl.value = option;
-      optionEl.textContent = option;
+      optionEl.textContent = option.toUpperCase();
       select.appendChild(optionEl);
     }
     select.value = value || '';
@@ -122,7 +127,7 @@ function renderGroups(draft) {
 
 function renderTransactions(draft) {
   const title = document.createElement('h2');
-  title.textContent = 'Transactions';
+  title.textContent = f.transactions;
   els.fieldsRoot.appendChild(title);
 
   const list = document.createElement('div');
@@ -131,7 +136,7 @@ function renderTransactions(draft) {
 
   const addBtn = document.createElement('button');
   addBtn.type = 'button';
-  addBtn.textContent = '+ Add transaction';
+  addBtn.textContent = strings.review.addTransaction;
   addBtn.addEventListener('click', () => {
     draft.transactions.push({});
     renderTransactionList(draft.transactions);
@@ -163,7 +168,8 @@ function renderTransactionList(transactions) {
     }
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.textContent = 'Remove transaction';
+    remove.style.marginTop = '0.75rem';
+    remove.textContent = strings.review.removeTransaction;
     remove.addEventListener('click', () => {
       transactions.splice(index, 1);
       renderTransactionList(transactions);
@@ -198,27 +204,27 @@ els.form.addEventListener('submit', async (event) => {
   event.preventDefault();
   hideError(els.errorBanner);
   try {
-    const session = await getSession(getSessionId());
+    let session = await getSession(getSessionId());
     if (!session) {
-      goTo('index.html');
-      return;
+      session = await createSession({ languageCode: lang });
+      setSessionId(session.id);
     }
     collectForm(session.draft);
     session.currentStep = 'review';
     await saveSession(session);
-    goTo('submit.html', session.id);
+    goTo('/submit', session.id, lang);
   } catch (error) {
     showError(els.errorBanner, error.message || 'Could not save the review.');
   }
 });
 
-els.startOverBtn.addEventListener('click', startOver);
+els.startOverBtn.addEventListener('click', () => startOver(lang));
 
 async function init() {
-  const session = await getSession(getSessionId());
+  let session = await getSession(getSessionId());
   if (!session) {
-    goTo('index.html');
-    return;
+    session = await createSession({ languageCode: lang });
+    setSessionId(session.id);
   }
   renderGroups(session.draft);
   renderTransactions(session.draft);
@@ -226,7 +232,8 @@ async function init() {
   const evidence = await getEvidence(session.id);
   const note = document.createElement('p');
   note.className = 'muted';
-  note.textContent = `${evidence.length} evidence item(s) attached.`;
+  note.style.marginTop = '0.75rem';
+  note.textContent = `${evidence.length} ${strings.review.evidenceCountSuffix}`;
   els.fieldsRoot.appendChild(note);
 }
 

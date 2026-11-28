@@ -5,7 +5,7 @@ async function request(path, options) {
   try {
     response = await fetch(API_BASE + path, options);
   } catch {
-    throw new Error('Network error. Check that the Worker API is running.');
+    throw new Error('Network error. Check that the server is running.');
   }
   if (!response.ok) {
     let message = `Request failed (${response.status}).`;
@@ -13,7 +13,7 @@ async function request(path, options) {
       const body = await response.json();
       message = body?.error?.message || message;
     } catch {
-      // keep the status-based message
+      // keep status-based message
     }
     throw new Error(message);
   }
@@ -28,40 +28,49 @@ function postJson(path, payload) {
   });
 }
 
-export function transcribe(audio, languageCode) {
-  const form = new FormData();
-  form.append('audio', audio, 'answer.webm');
-  if (languageCode) form.append('languageCode', languageCode);
-  return request('/api/transcribe', { method: 'POST', body: form });
+export function getI18n(lang) {
+  return request(`/api/i18n?lang=${encodeURIComponent(lang)}`);
 }
 
-export function prompt(step, languageCode) {
-  return request(`/api/prompt?step=${encodeURIComponent(step)}&languageCode=${encodeURIComponent(languageCode)}`);
+export function transcribe(audio, languageCode) {
+  const form = new FormData();
+  const ext = audio?.type?.includes('mp4') ? 'answer.mp4' : 'answer.webm';
+  form.append('audio', audio, ext);
+  if (languageCode) form.append('languageCode', languageCode);
+  return request('/api/transcribe', { method: 'POST', body: form });
 }
 
 export function say(text, languageCode) {
   return postJson('/api/say', { text, languageCode });
 }
 
-export function extract({ transcript, draft, step, languageCode }) {
-  return postJson('/api/extract', { transcript, draft, step, languageCode });
+export function intake({ transcript, draft, languageCode, turnCount, fieldHint }) {
+  return postJson('/api/intake', { transcript, draft, languageCode, turnCount, fieldHint });
 }
 
 export function caption({ transcript, languageCode }) {
   return postJson('/api/caption', { transcript, languageCode });
 }
 
-export function extractEvidenceSubmit(file, languageCode) {
+export function extractEvidence(file, languageCode) {
   const form = new FormData();
   form.append('file', file, file.name || 'evidence');
   if (languageCode) form.append('languageCode', languageCode);
   return request('/api/evidence/extract', { method: 'POST', body: form });
 }
 
-export function extractEvidenceStatus(jobId) {
-  return request(`/api/evidence/extract/${encodeURIComponent(jobId)}`);
-}
-
 export function translateDraft(draft) {
   return postJson('/api/export/english', { draft });
+}
+
+export function createComplaint({ draft, languageCode, evidence }) {
+  return postJson('/api/complaints', { draft, languageCode, evidence });
+}
+
+export function getComplaint(id) {
+  return request(`/api/complaints/${encodeURIComponent(id)}`);
+}
+
+export function advanceComplaint(id) {
+  return postJson(`/api/complaints/${encodeURIComponent(id)}/advance`, {});
 }

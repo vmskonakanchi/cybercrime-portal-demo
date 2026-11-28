@@ -1,77 +1,87 @@
 # Voice-First Cybercrime Complaint Portal
 
-## Summary
+A voice-first cybercrime complaint prototype built with **Node.js + Hono (`hono/jsx`) + Docker Compose** for the **Wispr × Scaler Hackathon ("Build for the way India talks")**.
 
-`Filing a cybercrime complaint in India is often harder than the fraud itself. Today's government portal is a long, English-first, multi-field form that must be filled manually under stress, and it can fail at the final submit. This project rebuilds that journey around voice.`
+## What it does
 
-A victim chooses one of 10 Indian languages (or English) and simply speaks. A guided interview asks one question at a time — what happened, when, how much and how the money moved, suspect details, and contact details — and automatically skips questions whose answers were already captured. Sarvam speech-to-text transcribes each answer, OpenAI turns it into structured complaint fields, and Sarvam Document AI reads uploaded receipts to fill in amounts, UPI IDs, and transaction references. The user reviews an editable draft, downloads a formal English complaint letter as a PDF, and finishes with a mock OTP and acknowledgement number.
+1. **Simple two-action entry (`/`)**: Choose **Register Complaint** (`/register`) or **Track Complaint** (`/track`).
+2. **Single-button auto-detect voice Q&A (`/register`)**: No language picker screen or rigid form — tap once and speak freely in any of 11 languages (Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, or English). Sarvam `saaras:v4` detects your language automatically, switches the UI to that language via `/api/i18n`, and OpenRouter (`deepseek/deepseek-v4.1-flash-1017`) asks turn-by-turn spoken follow-up questions (`bulbul:v3` TTS) until all required filing details are gathered.
+3. **Localized confirmation form & receipt OCR (`/register`)**: Once all details are collected, a pre-filled editable form opens in your language with **`🎙️`** voice-edit buttons on every field and **PhonePe / UPI receipt upload** buttons (parsed synchronously via OpenRouter Vision). *(Standalone `/evidence` and `/review` routes are also available.)*
+4. **Verify & export (`/submit`)**: Verify with the demo OTP (`0000`) and download a formal English complaint PDF (non-English text is translated to ASCII English for filing).
+5. **Dedicated Complaint Tracking (`/track`)**: Look up any submitted complaint by Acknowledgement ID (`CMP-XXXXXX`), inspect its status timeline, advance simulated demo statuses, and re-download the PDF/text draft.
 
-The result is faster, calmer, and mobile-first: no typing, no English literacy required, no missed fields, and evidence captured automatically. It runs as a stateless Cloudflare Worker with browser-local storage, so it is cheap, private, and easy to deploy at scale.
+> **Prototype Disclaimer:** All data is mock and synthetic. No real OTP/SMS is sent and nothing is submitted to `cybercrime.gov.in`.
 
-Prototype for the **Build What Moves India** hackathon. It lets a victim of online financial fraud file a complaint **entirely by voice, in their own language** — no long government-style form to struggle through.
+---
 
-> ⚠️ Hackathon prototype. All data is mock. No real OTP/SMS is sent, nothing is submitted to `cybercrime.gov.in`, and voice audio is only used for transcription and never stored.
+## Quick Start (Docker Compose)
 
-## How it works
+No `.env` file or live API keys are required to start the app:
 
-1. Pick a language — 10 Indian languages + English.
-2. Talk — a guided voice interview asks up to five questions: what happened, when, how much and how you paid plus which app/website, suspect details, and your contact details. Tap to record each answer; the app transcribes it, shows the transcript, extracts the details, and moves to the next question. Questions whose details were already captured are skipped automatically.
-3. AI extraction — speech is transcribed with Sarvam STT and converted into structured complaint fields by OpenAI. Receipts and screenshots are read by Sarvam Document AI.
-4. Evidence — tap "Take a photo" or "Upload" to attach screenshots/receipts. Each receipt is automatically read to fill in transaction details, and you can optionally describe items by voice.
-5. Review — a simple editable draft plus a formal English complaint letter you can download as a PDF (or plain text). Non-English text is translated to English for the PDF.
-6. Verify & submit — fixed demo OTP (`0000`) and a mock acknowledgement number.
+```bash
+docker compose up --build
+```
 
-## Tech stack
+Open `http://localhost:3000`.
 
-- **Frontend:** plain HTML/CSS/vanilla JS — no framework, no bundler
-- **Backend:** Cloudflare Worker with Hono — stateless, no database, no object storage
-- **Data:** browser-only — IndexedDB for sessions/drafts/evidence, localStorage for config
-- **Voice:** Sarvam AI — REST STT (`saaras:v3`) and TTS (`bulbul:v3`)
-- **Document AI:** Sarvam Document AI (Vision) for reading receipts/screenshots
-- **Extraction:** OpenAI chat completions with structured JSON output
+- Without API keys, the main UI loads cleanly and shows a `"key not set"` notice. Features requiring `SARVAM_API_KEY` or `OPENROUTER_API_KEY` clearly report `"key not set"`, while text navigation, receipt attachments, draft review, mock OTP (`0000`), PDF export, and complaint tracking continue working.
+- To enable live voice STT/TTS, receipt OCR, and AI extraction, copy `.env.example` to `.env` and add your keys before running `docker compose up`:
 
-## Local development
+```bash
+cp .env.example .env
+```
+
+---
+
+## Environment Variables
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `PORT` | No | `3000` | HTTP server port |
+| `DATA_DIR` | No | `./data` (`/data` in Docker) | Directory where `complaints.json` is persisted for `/track` |
+| `SARVAM_API_KEY` | Optional (for live voice STT/TTS) | `""` | Sarvam AI key for STT (`saaras:v4`) and TTS (`bulbul:v3`) |
+| `OPENROUTER_API_KEY` | Optional (for live extraction & OCR) | `""` | OpenRouter key for intake extraction, clarification, captions, receipt Vision OCR, and English PDF translation |
+| `OPENROUTER_MODEL` | No | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter model used for intake, captions, and translation |
+| `OPENROUTER_VISION_MODEL` | No | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter multimodal model used for reading uploaded receipts |
+| `SARVAM_STT_MODEL` | No | `saaras:v4` | Sarvam speech-to-text model |
+| `SARVAM_TTS_MODEL` | No | `bulbul:v3` | Sarvam text-to-speech model |
+| `SARVAM_TTS_SPEAKER` | No | `shubh` | Sarvam TTS speaker voice |
+| `MAX_AUDIO_BYTES` | No | `5242880` | Max audio upload size (5 MB) |
+
+---
+
+## Local Development (without Docker)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL printed by Wrangler (usually `http://localhost:8787`).
-
-Copy `.env.example` to `.env` and add your live API keys:
+For a production build locally:
 
 ```bash
-SARVAM_API_KEY=your_key
-OPENAI_API_KEY=your_key
+npm run build
+npm start
 ```
 
-## Deploying
+Run typechecking, syntax checks, and unit/route tests:
 
 ```bash
-npm run deploy
+npm run check
+npm test
 ```
 
-Set secrets first if you want live AI:
+---
 
-```bash
-npx wrangler secret put SARVAM_API_KEY
-npx wrangler secret put OPENAI_API_KEY
-```
+## Architecture
 
-No D1 database, R2 bucket, or migrations are needed. All complaint data stays in the browser.
+- **Backend & SSR**: `src/server.tsx` (`@hono/node-server`) + `src/app.tsx` (`hono` + `hono/jsx` views in `src/views/`)
+- **AI & Services**: `src/lib/sarvam.ts`, `src/lib/openrouter.ts`, `src/lib/intake.ts`, `src/lib/evidence.ts`, `src/lib/i18n.ts`
+- **Persistence**:
+  - Server-side `DATA_DIR/complaints.json` (`src/lib/complaintsStore.ts`) for `/track`
+  - Browser IndexedDB (`static/js/db.js`, `static/js/store.js`) for in-progress drafts and receipt file Blobs
+- **Frontend Scripts**: Vanilla ES modules under `static/js/` + `static/css/app.css`
 
-## Safety & privacy
-
-- No real personal data, Aadhaar/PAN, OTP, or SMS is used anywhere.
-- Complaint voice audio is transcribed then discarded — never persisted.
-- Evidence files are stored as Blobs in IndexedDB. Receipts/images are sent transiently to Sarvam for extraction but are never stored by us; the complaint data stays in the browser.
-- Every screen carries a mock-data disclaimer.
-
-## Docs
-
-- [API contract](docs/api-contract.md)
-- [Deployment runbook](docs/deployment.md)
-- [Hackathon pitch](docs/pitch.md)
-- [Judge demo script](docs/demo-script.md)
-- [Test plan](docs/test-plan.md)
+See also:
+- [API Contract](docs/api-contract.md)
+- [Investment Pitch Deck (PDF)](docs/pitch-deck.pdf)

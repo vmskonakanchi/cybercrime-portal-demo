@@ -1,0 +1,358 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+11 0 obj
+<< /Length 3599 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 18.00 540.00 re f Q
+q 0.898 0.949 0.937 rg 64.00 454.00 330.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 76.00 462.00 Tm (WISPR x SCALER HACKATHON  |  ROUND 2 IDEA DECK) Tj ET
+BT /F2 38 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 384.00 Tm (Voice Cyber Complaints) Tj ET
+BT /F2 19 Tf 0.114 0.435 0.416 rg 1 0 0 1 64.00 353.00 Tm (Report cyber fraud by talking, in any Indian language.) Tj ET
+BT /F1 13 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 315.00 Tm (A voice-first cybercrime reporting and case-tracking portal built for non-English) Tj ET
+BT /F1 13 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 295.00 Tm (speakers. Victims tap one button, explain what happened in their own words, answer) Tj ET
+BT /F1 13 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 275.00 Tm (only short voice follow-ups if needed, upload payment receipts for automatic reading,) Tj ET
+BT /F1 13 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 255.00 Tm (download an English filing PDF, and track their complaint.) Tj ET
+q 1.000 0.992 0.973 rg 64.00 76.00 198.00 134.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 64.00 76.00 198.00 134.00 re S Q
+q 0.114 0.435 0.416 rg 64.00 206.00 198.00 4.00 re f Q
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 78.00 181.50 Tm (11 Indian Languages) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 78.00 143.50 Tm (Automatic speech language) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 78.00 128.50 Tm (detection with full) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 78.00 113.50 Tm (regional-language UI) Tj ET
+q 1.000 0.992 0.973 rg 278.00 76.00 198.00 134.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 278.00 76.00 198.00 134.00 re S Q
+q 0.114 0.435 0.416 rg 278.00 206.00 198.00 4.00 re f Q
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 292.00 181.50 Tm (Guided Voice Q&A) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 292.00 143.50 Tm (Turn-based AI asks only for) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 292.00 128.50 Tm (missing details, spoken) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 292.00 113.50 Tm (aloud) Tj ET
+q 1.000 0.992 0.973 rg 492.00 76.00 198.00 134.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 492.00 76.00 198.00 134.00 re S Q
+q 0.114 0.435 0.416 rg 492.00 206.00 198.00 4.00 re f Q
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 506.00 181.50 Tm (Automatic Receipt) Tj ET
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 506.00 165.50 Tm (Reading) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 506.00 143.50 Tm (Extracts amounts, UPI IDs,) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 506.00 128.50 Tm (and UTR numbers from) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 506.00 113.50 Tm (screenshots or PDFs) Tj ET
+q 1.000 0.992 0.973 rg 706.00 76.00 198.00 134.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 706.00 76.00 198.00 134.00 re S Q
+q 0.114 0.435 0.416 rg 706.00 206.00 198.00 4.00 re f Q
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 720.00 181.50 Tm (Trackable Case) Tj ET
+BT /F2 12.5 Tf 0.086 0.333 0.314 rg 1 0 0 1 720.00 165.50 Tm (Lifecycle) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 143.50 Tm (Issues an acknowledgement) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 128.50 Tm (ID, English filing PDF, and) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 113.50 Tm (status timeline) Tj ET
+BT /F1 10 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 20.00 Tm (Built for the way India talks  |  Working Prototype Submission) Tj ET
+BT /F2 10 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 20.00 Tm (Slide 1 / 6) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Length 3946 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.898 0.949 0.937 rg 48.00 486.00 95.50 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 60.00 494.00 Tm (THE PROBLEM) Tj ET
+BT /F2 23 Tf 0.149 0.129 0.114 rg 1 0 0 1 48.00 451.00 Tm (Filing a cybercrime complaint is harder than the fraud itself) Tj ET
+q 0.114 0.435 0.416 rg 48.00 435.00 72.00 3.00 re f Q
+BT /F1 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 48.00 18.50 Tm (Voice Cyber Complaints  |  Wispr x Scaler Hackathon \(Round 2\)) Tj ET
+BT /F2 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 18.50 Tm (Slide 2 / 6) Tj ET
+q 1.000 0.992 0.973 rg 48.00 176.00 278.00 236.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 176.00 278.00 236.00 re S Q
+q 0.114 0.435 0.416 rg 48.00 407.00 278.00 5.00 re f Q
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 378.00 Tm (1. English-First Web Forms) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 326.50 Tm (Existing cybercrime portals force) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 309.50 Tm (stressed victims through long,) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 292.50 Tm (multi-page English forms on mobile) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 275.50 Tm (phones, requiring manual entry of) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 258.50 Tm (UTR numbers, bank accounts, and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 241.50 Tm (formal narratives.) Tj ET
+q 1.000 0.992 0.973 rg 342.00 176.00 278.00 236.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 342.00 176.00 278.00 236.00 re S Q
+q 0.114 0.435 0.416 rg 342.00 407.00 278.00 5.00 re f Q
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 358.00 378.00 Tm (2. Language & Literacy) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 358.00 359.00 Tm (Barrier) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 326.50 Tm (Hundreds of millions of Indians) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 309.50 Tm (transact digitally in Telugu,) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 292.50 Tm (Hindi, Tamil, Kannada, or mixed) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 275.50 Tm (speech \(Teluglish/Hinglish\), yet) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 258.50 Tm (reporting workflows assume fluent) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 241.50 Tm (English typing.) Tj ET
+q 1.000 0.992 0.973 rg 636.00 176.00 278.00 236.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 636.00 176.00 278.00 236.00 re S Q
+q 0.114 0.435 0.416 rg 636.00 407.00 278.00 5.00 re f Q
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 652.00 378.00 Tm (3. Drop-offs During the) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 652.00 359.00 Tm (Golden Window) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 326.50 Tm (Confusing forms and submission) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 309.50 Tm (failures cause victims to abandon) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 292.50 Tm (reports past the critical first 30) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 275.50 Tm (to 60 minutes when bank and UPI) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 258.50 Tm (fund holds are still possible.) Tj ET
+q 0.898 0.949 0.937 rg 48.00 52.00 864.00 102.00 re f Q
+q 1 w 0.114 0.435 0.416 RG 48.00 52.00 864.00 102.00 re S Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 66.00 123.00 Tm (Real-World Trigger) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 100.50 Tm (A victim lost Rs. 2,500 on WhatsApp via UPI. Even after filling out every field on the official portal under stress,) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 83.50 Tm (the final submission failed with no clear error. Replacing forms with natural conversation and automatic receipt) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 66.50 Tm (extraction prevents this drop-off.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 5172 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.898 0.949 0.937 rg 48.00 486.00 102.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 60.00 494.00 Tm (OUR SOLUTION) Tj ET
+BT /F2 23 Tf 0.149 0.129 0.114 rg 1 0 0 1 48.00 451.00 Tm (A zero-form, voice-first journey in the victim's own language) Tj ET
+q 0.114 0.435 0.416 rg 48.00 435.00 72.00 3.00 re f Q
+BT /F1 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 48.00 18.50 Tm (Voice Cyber Complaints  |  Wispr x Scaler Hackathon \(Round 2\)) Tj ET
+BT /F2 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 18.50 Tm (Slide 3 / 6) Tj ET
+q 1.000 0.992 0.973 rg 48.00 156.00 204.00 256.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 156.00 204.00 256.00 re S Q
+q 0.898 0.949 0.937 rg 60.00 372.00 180.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 72.00 380.00 Tm (Two Actions) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 60.00 344.50 Tm (1. Simple Entry) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 60.00 299.00 Tm (Users open the portal to) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 60.00 283.00 Tm (two clear choices: Register) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 60.00 267.00 Tm (Complaint or Track) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 60.00 251.00 Tm (Complaint. No clutter or) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 60.00 235.00 Tm (upfront forms.) Tj ET
+q 1.000 0.992 0.973 rg 268.00 156.00 204.00 256.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 268.00 156.00 204.00 256.00 re S Q
+q 0.898 0.949 0.937 rg 280.00 372.00 180.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 292.00 380.00 Tm (Auto-Detect Language) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 280.00 344.50 Tm (2. Voice Conversation) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 299.00 Tm (One tap starts recording in) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 283.00 Tm (any of 11 Indian languages.) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 267.00 Tm (The AI detects the language) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 251.00 Tm (automatically and asks) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 235.00 Tm (short follow-up voice) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 219.00 Tm (questions only for missing) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 280.00 203.00 Tm (facts.) Tj ET
+q 1.000 0.992 0.973 rg 488.00 156.00 204.00 256.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 488.00 156.00 204.00 256.00 re S Q
+q 0.898 0.949 0.937 rg 500.00 372.00 180.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 512.00 380.00 Tm (Localized Review + OCR) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 500.00 344.50 Tm (3. Confirm & Upload) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 500.00 326.50 Tm (Receipts) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 299.00 Tm (Once all details are) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 283.00 Tm (collected, users see a) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 267.00 Tm (pre-filled form in their) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 251.00 Tm (own language \(with) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 235.00 Tm (per-field voice editing\)) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 219.00 Tm (and upload PhonePe/UPI) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 203.00 Tm (receipts for instant) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 500.00 187.00 Tm (extraction.) Tj ET
+q 1.000 0.992 0.973 rg 708.00 156.00 204.00 256.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 708.00 156.00 204.00 256.00 re S Q
+q 0.898 0.949 0.937 rg 720.00 372.00 180.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 732.00 380.00 Tm (Submit & Track) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 720.00 344.50 Tm (4. English PDF &) Tj ET
+BT /F2 13.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 720.00 326.50 Tm (Tracking) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 299.00 Tm (After verification \(demo) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 283.00 Tm (OTP 0000 in prototype\),) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 267.00 Tm (users receive an) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 251.00 Tm (acknowledgement ID,) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 235.00 Tm (download a formal English) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 219.00 Tm (complaint PDF, and track) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 720.00 203.00 Tm (case progress.) Tj ET
+q 0.988 0.969 0.937 rg 48.00 52.00 864.00 86.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 52.00 864.00 86.00 re S Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 66.00 109.00 Tm (Regional Language for the Victim, English PDF for Authorities) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 86.50 Tm (Every screen, button, field label, confirmation summary, spoken prompt, and tracking status stays in the victim's) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 70.50 Tm (detected regional language, while only the final official complaint PDF is translated to English.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 3589 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.898 0.949 0.937 rg 48.00 486.00 141.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 60.00 494.00 Tm (ADDRESSABLE MARKET) Tj ET
+BT /F2 23 Tf 0.149 0.129 0.114 rg 1 0 0 1 48.00 451.00 Tm (Rapid digital payment growth in India outpaces complaint usability) Tj ET
+q 0.114 0.435 0.416 rg 48.00 435.00 72.00 3.00 re f Q
+BT /F1 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 48.00 18.50 Tm (Voice Cyber Complaints  |  Wispr x Scaler Hackathon \(Round 2\)) Tj ET
+BT /F2 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 18.50 Tm (Slide 4 / 6) Tj ET
+q 1.000 0.992 0.973 rg 48.00 236.00 278.00 176.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 236.00 278.00 176.00 re S Q
+BT /F2 30 Tf 0.114 0.435 0.416 rg 1 0 0 1 66.00 364.00 Tm (900M+) Tj ET
+BT /F2 13 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 335.00 Tm (Internet Users in India) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 311.00 Tm (Majority prefer regional Indian) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 295.00 Tm (languages over English interfaces) Tj ET
+q 1.000 0.992 0.973 rg 342.00 236.00 278.00 176.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 342.00 236.00 278.00 176.00 re S Q
+BT /F2 30 Tf 0.114 0.435 0.416 rg 1 0 0 1 360.00 364.00 Tm (14B+ / mo) Tj ET
+BT /F2 13 Tf 0.149 0.129 0.114 rg 1 0 0 1 360.00 335.00 Tm (Monthly UPI Transactions) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 360.00 311.00 Tm (Massive retail and Tier-2/3) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 360.00 295.00 Tm (adoption expanding digital fraud) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 360.00 279.00 Tm (surface) Tj ET
+q 1.000 0.992 0.973 rg 636.00 236.00 278.00 176.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 636.00 236.00 278.00 176.00 re S Q
+BT /F2 30 Tf 0.114 0.435 0.416 rg 1 0 0 1 654.00 364.00 Tm (1.5M+ / yr) Tj ET
+BT /F2 13 Tf 0.149 0.129 0.114 rg 1 0 0 1 654.00 335.00 Tm (Reported Cyber Complaints) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 654.00 311.00 Tm (Thousands of crores lost yearly;) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 654.00 295.00 Tm (1930 helpline wait times remain) Tj ET
+BT /F1 11 Tf 0.459 0.420 0.388 rg 1 0 0 1 654.00 279.00 Tm (high) Tj ET
+q 1.000 0.992 0.973 rg 48.00 52.00 422.00 164.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 52.00 422.00 164.00 re S Q
+BT /F2 14 Tf 0.086 0.333 0.314 rg 1 0 0 1 66.00 184.00 Tm (Initial Wedge: Online Financial Fraud) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 158.50 Tm (Targets high-urgency UPI, WhatsApp seller, wallet, and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 141.50 Tm (vishing scams where fast capture of UTRs, suspect UPI) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 124.50 Tm (IDs, and timelines directly improves recovery and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 66.00 107.50 Tm (freeze rates.) Tj ET
+q 1.000 0.992 0.973 rg 490.00 52.00 422.00 164.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 490.00 52.00 422.00 164.00 re S Q
+BT /F2 14 Tf 0.086 0.333 0.314 rg 1 0 0 1 508.00 184.00 Tm (Expansion Across Citizen & Banking Workflows) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 508.00 158.50 Tm (The same voice-intake, receipt-reading, and tracking) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 508.00 141.50 Tm (engine extends directly to bank fraud dispute desks,) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 508.00 124.50 Tm (consumer grievance portals, insurance claims, and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 508.00 107.50 Tm (municipal helpdesks.) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Length 3528 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.898 0.949 0.937 rg 48.00 486.00 232.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 60.00 494.00 Tm (THIRD-PARTY DEPENDENCIES & RISKS) Tj ET
+BT /F2 23 Tf 0.149 0.129 0.114 rg 1 0 0 1 48.00 451.00 Tm (Voice providers, AI models, cost exposure, and availability mitigations) Tj ET
+q 0.114 0.435 0.416 rg 48.00 435.00 72.00 3.00 re f Q
+BT /F1 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 48.00 18.50 Tm (Voice Cyber Complaints  |  Wispr x Scaler Hackathon \(Round 2\)) Tj ET
+BT /F2 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 18.50 Tm (Slide 5 / 6) Tj ET
+q 1.000 0.992 0.973 rg 48.00 310.00 864.00 108.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 310.00 864.00 108.00 re S Q
+q 0.114 0.435 0.416 rg 48.00 310.00 5.00 108.00 re f Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 64.00 393.00 Tm (1. Voice Provider: Sarvam AI \(Saaras v4 STT + Bulbul v3 TTS\)) Tj ET
+BT /F1 10.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 375.50 Tm (Role: Auto-detects 11 Indian languages, transcribes code-mixed speech, and speaks prompts.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 357.50 Tm (Cost Risk: Usage scales per audio minute and TTS characters; long calls multiply spend.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 339.50 Tm (Availability Risk & Mitigation: Synchronous STT enforces a 30s audio cap and depends on one vendor. Mitigated with) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 325.50 Tm (automatic 25s audio segmentation, browser speechSynthesis TTS fallback, and manual text entry.) Tj ET
+q 1.000 0.992 0.973 rg 48.00 190.00 864.00 108.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 190.00 864.00 108.00 re S Q
+q 0.114 0.435 0.416 rg 48.00 190.00 5.00 108.00 re f Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 64.00 273.00 Tm (2. Reasoning & Vision OCR: OpenRouter \(DeepSeek V4.1 Flash\)) Tj ET
+BT /F1 10.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 255.50 Tm (Role: Extracts fraud fields, drives turn-based Q&A, reads receipt images/PDFs, and translates PDFs.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 237.50 Tm (Cost Risk: Multi-turn conversations and vision receipt payloads raise token cost at scale.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 219.50 Tm (Availability Risk & Mitigation: Single-model rate limits or outages could stall intake. Mitigated by low-cost Flash tier) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 205.50 Tm (\(~$0.15/M input\), a 5-turn Q&A cap, and OpenRouter multi-model routing.) Tj ET
+q 1.000 0.992 0.973 rg 48.00 70.00 864.00 108.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 70.00 864.00 108.00 re S Q
+q 0.114 0.435 0.416 rg 48.00 70.00 5.00 108.00 re f Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 64.00 153.00 Tm (3. Client Storage & Stateless Container Runtime) Tj ET
+BT /F1 10.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 135.50 Tm (Role: Stores evidence files locally in browser IndexedDB; lightweight Node/Hono container runs case APIs.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 117.50 Tm (Cost Risk: Minimal server footprint avoids expensive cloud object storage for victim screenshots.) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 99.50 Tm (Availability Risk & Mitigation: Boots cleanly even without API keys \(displaying clear "key not set" notices while manual) Tj ET
+BT /F1 10.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 85.50 Tm (entry, attachments, PDF export, and tracking stay operational\).) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Length 4265 >>
+stream
+q 0.965 0.945 0.910 rg 0.00 0.00 960.00 540.00 re f Q
+q 0.114 0.435 0.416 rg 0.00 0.00 960.00 8.00 re f Q
+q 0.898 0.949 0.937 rg 48.00 486.00 134.50 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 60.00 494.00 Tm (GO-TO-MARKET PLAN) Tj ET
+BT /F2 23 Tf 0.149 0.129 0.114 rg 1 0 0 1 48.00 451.00 Tm (Three-phase rollout from grassroots legal aid to institutional desks) Tj ET
+q 0.114 0.435 0.416 rg 48.00 435.00 72.00 3.00 re f Q
+BT /F1 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 48.00 18.50 Tm (Voice Cyber Complaints  |  Wispr x Scaler Hackathon \(Round 2\)) Tj ET
+BT /F2 9.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 868.00 18.50 Tm (Slide 6 / 6) Tj ET
+q 1.000 0.992 0.973 rg 48.00 152.00 278.00 260.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 48.00 152.00 278.00 260.00 re S Q
+q 0.898 0.949 0.937 rg 64.00 370.00 165.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 76.00 378.00 Tm (Phase 1: Months 1-3) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 338.00 Tm (Cyber-Literacy NGOs &) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 64.00 319.00 Tm (Legal-Aid Clinics) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 288.50 Tm (Launch as a free regional intake) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 271.50 Tm (tool for cyber volunteers and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 254.50 Tm (legal-aid clinics, helping victims) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 237.50 Tm (turn spoken stories and UPI) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 220.50 Tm (screenshots into ready-to-file) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 64.00 203.50 Tm (English complaint PDFs.) Tj ET
+q 1.000 0.992 0.973 rg 342.00 152.00 278.00 260.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 342.00 152.00 278.00 260.00 re S Q
+q 0.898 0.949 0.937 rg 358.00 370.00 165.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 370.00 378.00 Tm (Phase 2: Months 4-8) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 358.00 338.00 Tm (Banks & Fintech Fraud) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 358.00 319.00 Tm (Dispute Desks) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 288.50 Tm (License as an embeddable voice and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 271.50 Tm (receipt-OCR intake flow inside UPI) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 254.50 Tm (and banking dispute journeys,) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 237.50 Tm (capturing structured UTRs and) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 220.50 Tm (suspect handles within the first) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 358.00 203.50 Tm (30 minutes.) Tj ET
+q 1.000 0.992 0.973 rg 636.00 152.00 278.00 260.00 re f Q
+q 1 w 0.906 0.867 0.816 RG 636.00 152.00 278.00 260.00 re S Q
+q 0.898 0.949 0.937 rg 652.00 370.00 165.00 24.00 re f Q
+BT /F2 10 Tf 0.086 0.333 0.314 rg 1 0 0 1 664.00 378.00 Tm (Phase 3: Months 9-12) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 652.00 338.00 Tm (State Cyber Cells & 1930) Tj ET
+BT /F2 14 Tf 0.149 0.129 0.114 rg 1 0 0 1 652.00 319.00 Tm (Helpline Sandbox) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 288.50 Tm (Integrate directly with state) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 271.50 Tm (cybercrime portals behind verified) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 254.50 Tm (SMS OTP, DPDP-compliant data) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 237.50 Tm (retention, and live operator) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 220.50 Tm (handoff for unresolved regional) Tj ET
+BT /F1 11.5 Tf 0.459 0.420 0.388 rg 1 0 0 1 652.00 203.50 Tm (calls.) Tj ET
+q 0.898 0.949 0.937 rg 48.00 52.00 864.00 82.00 re f Q
+q 1 w 0.114 0.435 0.416 RG 48.00 52.00 864.00 82.00 re S Q
+BT /F2 13 Tf 0.086 0.333 0.314 rg 1 0 0 1 66.00 105.00 Tm (Aligned Incentives Across Stakeholders) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 84.50 Tm (Victims complete complaints in minutes without English typing; volunteers avoid manual transcription; banks and cyber) Tj ET
+BT /F1 11.5 Tf 0.149 0.129 0.114 rg 1 0 0 1 66.00 68.50 Tm (cells receive clean UTRs and structured suspect details instead of incomplete narratives.) Tj ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000146 00000 n 
+0000000243 00000 n 
+0000000345 00000 n 
+0000000482 00000 n 
+0000000619 00000 n 
+0000000756 00000 n 
+0000000893 00000 n 
+0000001030 00000 n 
+0000001168 00000 n 
+0000004820 00000 n 
+0000008819 00000 n 
+0000014044 00000 n 
+0000017686 00000 n 
+0000021267 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+25585
+%%EOF

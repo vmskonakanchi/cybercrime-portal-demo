@@ -13,14 +13,28 @@ export function emptyDraft() {
   };
 }
 
+function setIfFilled(target, key, value) {
+  if (value !== undefined && value !== null && value !== '') {
+    target[key] = value;
+  }
+}
+
+function mergeObject(base, patch) {
+  const out = { ...(base || {}) };
+  for (const [key, value] of Object.entries(patch || {})) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      out[key] = mergeObject(out[key], value);
+    } else {
+      setIfFilled(out, key, value);
+    }
+  }
+  return out;
+}
+
 export function mergeDraft(current, next) {
   const base = current || emptyDraft();
   const patch = next || {};
-  const out = { ...base };
-
-  for (const section of ['complainant', 'incident', 'suspect']) {
-    out[section] = { ...(out[section] || {}), ...(patch[section] || {}) };
-  }
+  const out = mergeObject(base, patch);
 
   if (Array.isArray(patch.transactions)) {
     const txs = Array.isArray(out.transactions) ? out.transactions.slice() : [];
@@ -30,6 +44,8 @@ export function mergeDraft(current, next) {
       }
     });
     out.transactions = txs.filter((tx) => tx && Object.values(tx).some(Boolean));
+  } else if (!Array.isArray(out.transactions)) {
+    out.transactions = [];
   }
 
   return out;
@@ -85,7 +101,7 @@ export function renderComplaintText(draft) {
 
   lines.push(
     '',
-    'This is a synthetic prototype draft for the Build What Moves India hackathon.',
+    'This is a synthetic prototype draft for the Wispr x Scaler hackathon.',
     'It is not filed with any government system and contains no real personal data.'
   );
   return lines.join('\n');
